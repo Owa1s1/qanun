@@ -340,3 +340,12 @@ header .acct.me img { width: 100%; height: 100%; object-fit: cover; }
   header .acct { margin-left: 36px; position: relative; }
   header .acct::before { content: ''; position: absolute; left: -19px; top: 7px; bottom: 7px; width: 1px; background: rgba(255,255,255,.18); }
 }
+
+/* 3 Dec 2026: links to the free MCQ hubs under the hero buttons (Google visibility review). */
+.freelinks { margin: 14px 0 0; font-size: 15px; color: rgba(255,255,255,.82); }
+.freelinks a { color: #F2D79B; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.btns .btn.primary, .hero .btns .btn.primary { background: var(--gold); color: #1B1405; border-color: var(--gold); }
+.cbot:empty { display: none; }
+.cbot { margin: 4px 0 10px; }
+/* 3 Dec 2026 (owner): on computers the three hero buttons sit on one line, like the stacked set on phones. */
+@media (min-width: 1150px), (min-width: 641px) and (max-width: 980px) { .hero .btns { flex-wrap: nowrap; gap: 10px; } .hero .btns .btn { padding: 12px 15px; font-size: 15px; white-space: nowrap; } }
