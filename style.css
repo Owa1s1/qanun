@@ -436,3 +436,13 @@ header nav a.navcta{padding:8px 18px;margin:-8px 0}
 .hpill{font-family:Inter,system-ui,sans-serif;line-height:1.4}
 .hslide h1 .hpill{display:table;margin-bottom:14px}
 @media(prefers-color-scheme:dark){.switch button[aria-pressed="true"],.etabs button[aria-selected="true"]{background:#0B827A!important;color:#fff!important}.switch button[aria-pressed="true"] .save{color:#FFE3A0}}
+/* 25 Dec 2026: the menu stays on one line; between phone and full computer width it tightens, and below 960 px the menu button is used */
+header nav a, header .brand b { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1120px) { header .in { padding: 14px 22px; } header nav { gap: 14px; font-size: 14.5px; } header .acct { margin-left: 24px; } header .acct::before { left: -13px; } header nav a.navcta { padding: 8px 14px; } }
+@media (min-width: 761px) and (max-width: 960px) {
+  header { position: sticky; top: 0; z-index: 20; } header .in { flex-wrap: wrap; }
+  header .menu { display: inline-flex; align-items: center; justify-content: center; order: 2; margin-left: 2px; }
+  header .acct { order: 1; margin-left: auto; } header .acct::before { display: none; }
+  header nav { display: none; order: 3; width: 100%; flex-direction: column; gap: 0; margin: 6px 0 4px; font-size: 17px; } header.open nav { display: flex; }
+  header nav a { padding: 13px 4px; border-top: 1px solid rgba(255,255,255,.12); color: var(--onDeep); } header nav a.navcta { margin: 8px 0 4px; padding: 12px; text-align: center; border-top: 0; }
+}
