@@ -46,7 +46,7 @@
 </ul>
 
 <h2>Your account</h2>
-<p>You sign in with Google, or with an email address. Sign-in is handled by Google (Firebase Authentication); we never see your Google password. Our server, run on Cloudflare, keeps:</p>
+<p>You sign in with your Google account. Sign-in is handled by Google (Firebase Authentication); we never see your Google password. Our server, run on Cloudflare, keeps:</p>
 <ul>
 <li>your email address and name, and an account code from Google;</li>
 <li>your plan, its end date and your price region (the country group your price belongs to);</li>
@@ -61,7 +61,7 @@
 <p><b>Licence keys</b> (Windows and Mac apps). We keep a record of each licence we issue: the name on the licence, the device code, the plan and its dates. When online, the app checks its licence with our server, sending the licence number, the device code and the app version; the server notes when that licence was last seen on that device. When a paid copy unlocks the question bank, the server also notes the date, the country, the kind of device and the IP address, for up to 120 days, to notice a licence being shared among many people.</p>
 
 <h2>The built-in AI (Ask Avicenna, Search and Research)</h2>
-<p>On the free plan, Avicenna’s answers to the free questions were written in advance and come with the app, so nothing is sent to any AI service when you open them. When you use the AI with a plan, your request goes through our server to an AI service: an OpenRouter model, or Google (Gemini) when OpenRouter is busy. What is sent is the text you type and the passages the feature needs, such as the question you are on or an extract from a book you chose. Our server checks that your device and plan are allowed, counts the request, and passes it on. <b>It does not keep the text of your requests or the answers.</b> The AI service handles the text under its own terms; we choose services that do not use it to train their models where that choice is offered.</p>
+<p>On the free plan, Avicenna’s answers to the free questions were written in advance and come with the app, so nothing is sent to any AI service when you open them. When you use the AI with a plan, your request goes through our server to an AI service: an OpenRouter model, or Google (Gemini) when OpenRouter is busy. What is sent is the text you type and the passages the feature needs, such as the question you are on or an extract from a book you chose. If you ask Qanun to recognise the text in a scanned book and it uses the AI for this, pictures of the scanned pages are sent in the same way. Our server checks that your device and plan are allowed, counts the request, and passes it on. <b>It does not keep the text of your requests or the answers.</b> The AI service handles the text under its own terms; we choose services that do not use it to train their models where that choice is offered.</p>
 <p>If you use your own AI key instead (in Advanced settings), your request goes straight from your device to the service you chose: Google (Gemini), Anthropic (Claude), Groq or OpenRouter, or Ollama on your own computer. Free versions of some services, such as Google's, may use the text to improve their products; please read their terms.</p>
 <p><b>Never type patient names or other details that could identify a patient.</b></p>
 
