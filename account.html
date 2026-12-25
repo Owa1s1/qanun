@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128c">
+<link rel="stylesheet" href="style.css?v=20261225a">
 <style>
   :root { --ok: #1F8A4C; --bad: #B3402E; }
   @media (prefers-color-scheme: dark) { :root { --ok: #5CCB8A; --bad: #F08A78; } }
@@ -187,7 +187,7 @@ function deleteScreen(message) {
     h('p', {}, 'Signed in as ', h('b', {}, (auth.currentUser && auth.currentUser.email) || 'your Google account'), '.'),
     h('p', {}, 'This permanently deletes your Qanun account from our server: your email and name, your registered devices, your plan, your usage counts, your Google Play purchase records and the free questions you were given. It cannot be undone. Payment records we must keep by law, and a daily count of free questions per device (no personal details), are kept.'),
     h('p', {}, h('b', {}, 'Deleting your account does not cancel a Google Play subscription.'), ' Cancel it first in the Google Play app (Profile, Payments and subscriptions, Subscriptions). Any time left on a plan is lost.'),
-    h('p', {}, 'Your books, notes and study work saved on your own devices are not on our server. Remove them in the app (Settings, Privacy and data, Delete my data) or by uninstalling it.'),
+    h('p', {}, 'Your books, notes and study work saved on your own devices are not on our server. Remove them in the app (Settings, Backup and privacy, Delete my data) or by uninstalling it.'),
     h('div', { class: 'lbl' }, 'Type DELETE to confirm'), box, msg,
     h('div', { class: 'row' }, go, btn('Cancel', () => { history.replaceState(null, '', location.pathname); accountScreen(); }, 'plain'))));
 }

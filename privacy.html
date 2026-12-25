@@ -9,16 +9,16 @@
 <meta property="og:site_name" content="Qanun">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://alqanun.pk/img/og.png">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=20261128c">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=20261225a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
 </head>
 <body>
 <header><div class="in"><a class="brand" href="./"><img src="icon.png" alt=""><b>QANUN</b></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" onclick="var h=this.closest('header'),o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav onclick="if(event.target.tagName==='A')this.closest('header').classList.remove('open')"><a href="./">Home</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a></nav>
-  <a class="acct" href="account.html" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><script src="acct.js?v=1" defer></script><script src="/avi-guide.js?v=1" defer></script></div></header>
+  <a class="acct" href="account.html" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><script src="acct.js?v=1" defer></script><script src="/avi-guide.js?v=2" defer></script></div></header>
 <main class="page">
 <h1>Privacy policy</h1>
-<p class="sub">Effective 13 November 2026. This policy covers the Qanun apps for Android, Windows and Mac, and the website alqanun.pk.</p>
+<p class="sub">Effective 25 December 2026. This policy covers the Qanun apps for Android and Windows, the web version at app.alqanun.pk, and the website alqanun.pk.</p>
 
 <div class="card"><b>In short:</b> Qanun has no advertising and no analytics, and we never sell your information. Your books, notes and study work are kept on your own device. To run accounts, plans, the free daily questions, the built-in AI and question reports, our server keeps a small amount of information: your email and name, codes for your devices, your plan, and counts of what you have used. We do not keep the text you send to the AI. Text goes to other services only when you use a feature that needs them, such as a PubMed search.</div>
 
@@ -31,10 +31,19 @@
 <li>your profile (the name you enter, your year or exam), settings and theme;</li>
 <li>your practice answers, scores, bookmarks, flashcards, Avicenna's notes and your study history;</li>
 <li>books you import, with your highlights and notes, and question banks you import;</li>
-<li>research projects and any files you add to them;</li>
+<li>research projects and any files you add to them, unless you share a project with a team (see below);</li>
 <li>your own AI key, if you choose to use one instead of Qanun's built-in AI.</li>
 </ul>
-<p>Backups and exports are made only when you ask for them, and saved where you choose. Progress sync: when you sign in to your Qanun account on the web, or connect the Windows or Android app to it (Settings, Account and plan), your answers and scores on Qanun bank questions, bookmarks, flags, highlights, notes, Ask Avicenna notes, flashcards with their review schedule, and your answer and review history are copied to our server, linked to your account, so they appear on your other devices. A connected app holds its own sign-in token, which we store only in scrambled (hashed) form; you can disconnect it at any time. Deleting your account deletes this copy too. Your books and files are never synced; they stay on the device where you added them.</p>
+<p>Backups and exports are made only when you ask for them, and saved where you choose. Progress sync: when you sign in to your Qanun account on the web, or connect the Windows or Android app to it (Settings, Account and sync), your answers and scores on Qanun bank questions, bookmarks, flags, highlights, notes, Ask Avicenna notes, flashcards with their review schedule, and your answer and review history are copied to our server, linked to your account, so they appear on your other devices. A connected app holds its own sign-in token, which we store only in scrambled (hashed) form; you can disconnect it at any time. Deleting your account deletes this copy too. Your books and files are never synced; they stay on the device where you added them.</p>
+
+<h2 id="teams">Research projects shared with a team</h2>
+<p>A project leaves your device only if you share it, or join one that a colleague shares. Then our server keeps a copy of the project's working files (title, question, protocol, list of papers, screening decisions, extracted data from published papers, notes and sign-offs) so that every member's app stays up to date.</p>
+<ul>
+<li>People in the same team see each other's email address, role and progress. A person who asks to join is seen only by the team lead until the lead approves.</li>
+<li>While screening is blinded, one reviewer's decisions are not sent to the others until everyone has finished or the lead turns blinding off.</li>
+<li>Full-text PDFs and patient-level data sheets are never sent. They stay on the device where they were added.</li>
+<li>When the lead stops sharing, or deletes their account, the server's copy is deleted for the whole team. When a member leaves, they stop receiving changes. Each person keeps the copy already on their own device.</li>
+</ul>
 
 <h2>Your account</h2>
 <p>You sign in with Google, or with an email address. Sign-in is handled by Google (Firebase Authentication); we never see your Google password. Our server, run on Cloudflare, keeps:</p>
@@ -49,7 +58,7 @@
 <h2>Buying a plan</h2>
 <p><b>Google Play.</b> Payment is handled entirely by Google; we never see your card or bank details. Google sends our server a purchase code, the plan bought, its renewal or end date, and the country of the purchase, which sets your price region. We keep these with your account to confirm your plan.</p>
 <p><b>Paying us directly</b> (Easypaisa, JazzCash, NayaPay, SadaPay or bank transfer). We keep a record of the payment (name, amount, date and transaction reference) and of the plan we gave you, as needed for our accounts.</p>
-<p><b>Licence keys</b> (Windows and Mac apps). We keep a record of each licence we issue: the name on the licence, the device code, the plan and its dates. When online, the app checks its licence with our server, sending the licence number, the device code and the app version; the server notes when that licence was last seen on that device.</p>
+<p><b>Licence keys</b> (Windows and Mac apps). We keep a record of each licence we issue: the name on the licence, the device code, the plan and its dates. When online, the app checks its licence with our server, sending the licence number, the device code and the app version; the server notes when that licence was last seen on that device. When a paid copy unlocks the question bank, the server also notes the date, the country, the kind of device and the IP address, for up to 120 days, to notice a licence being shared among many people.</p>
 
 <h2>The built-in AI (Ask Avicenna, Search and Research)</h2>
 <p>On the free plan, Avicenna’s answers to the free questions were written in advance and come with the app, so nothing is sent to any AI service when you open them. When you use the AI with a plan, your request goes through our server to an AI service: an OpenRouter model, or Google (Gemini) when OpenRouter is busy. What is sent is the text you type and the passages the feature needs, such as the question you are on or an extract from a book you chose. Our server checks that your device and plan are allowed, counts the request, and passes it on. <b>It does not keep the text of your requests or the answers.</b> The AI service handles the text under its own terms; we choose services that do not use it to train their models where that choice is offered.</p>
@@ -60,8 +69,9 @@
 <p>In each case the request goes over an encrypted connection (HTTPS), and the service handles what it receives under its own privacy policy.</p>
 <div class="tablewrap"><table>
 <tr><th>Feature</th><th>What is sent</th><th>Sent to</th></tr>
-<tr><td>Searching the medical literature</td><td>Your search words</td><td>The US National Library of Medicine (PubMed), Europe PMC, ClinicalTrials.gov and Crossref</td></tr>
-<tr><td>Finding free full-text articles</td><td>The article's identifier, and the email address you enter in Research settings (Unpaywall asks for one)</td><td>Unpaywall</td></tr>
+<tr><td>Searching the medical literature</td><td>Your search words</td><td>The US National Library of Medicine (PubMed), Europe PMC, ClinicalTrials.gov, Crossref, OpenAlex, Semantic Scholar and OSF Registries</td></tr>
+<tr><td>Checking for a new version (Windows)</td><td>An ordinary request with no personal details</td><td>GitHub, where the installer is kept</td></tr>
+<tr><td>Finding free full-text articles</td><td>The article's identifier, and the email address you enter in Research settings (Unpaywall asks for one; OpenAlex and Crossref receive it too when you have entered it)</td><td>Unpaywall</td></tr>
 <tr><td>Pictures in explanations and the glossary</td><td>The name of the picture or term</td><td>Wikimedia Commons and Wikipedia, directly or through our server when the direct route fails</td></tr>
 <tr><td>Free medical books</td><td>The name of the book you choose</td><td>OpenStax, or the publisher's own website for books read online</td></tr>
 <tr><td>Date and country checks</td><td>An ordinary request with no personal details, to read the current date and your country, which sets your price list</td><td>Google, Cloudflare and Microsoft (date); Cloudflare (country)</td></tr>
@@ -73,7 +83,7 @@
 <p>The free questions on alqanun.pk need a Google sign-in. Our server keeps your account details (see above), a random code made by your browser to recognise it, and which free questions you were given each day and the answer you chose, so the daily limit works and questions do not repeat.</p>
 
 <h2>Reports and feedback</h2>
-<p>If you report a problem with a question, or mark questions as a reviewer, the app sends the report to our server when you are online: the question code, the problems you picked and your note, the answer you chose, the app version, the name in your Qanun profile and a random code for your copy of the app. We use reports only to correct the question bank. You can also send reports by email or WhatsApp instead.</p>
+<p>If you report a problem with a question, or mark questions as a reviewer, the app sends the report to our server when you are online: the question code, the problems you picked and your note, the answer you chose, the app version, the name in your Qanun profile and a random code for your copy of the app. We use reports only to correct the question bank. You can also send reports by email or WhatsApp instead. A message sent through the contact form on our website is kept with the email address you give, so that we can answer it.</p>
 
 <h2>Permissions</h2>
 <p>The Android app asks only for internet access. It opens files only when you pick them (to import a book or restore a backup), and saves files only when you ask (exports and backups).</p>
@@ -86,8 +96,8 @@
 
 <h2 id="delete">Deleting your account and information</h2>
 <ul>
-<li>On your device: use Settings, Privacy and data, Delete my data, or uninstall the app. Copies you saved yourself (backups, exports) stay until you delete them.</li>
-<li>Your account on our server: in the app, open Settings, Privacy and data, Delete my Qanun account; or go to <a href="account.html#delete-account">alqanun.pk/account.html#delete-account</a>, sign in and confirm. Your account, devices, plan, usage counts, purchase records and served free questions are deleted at once. You can also write to <a href="mailto:support@alqanun.pk">support@alqanun.pk</a> from your account's email, and we delete it within 30 days. Question reports can be deleted on request. Deleting your account does not cancel a Google Play subscription; cancel it in Google Play first.</li>
+<li>On your device: use Settings, Backup and privacy, Delete my data, or uninstall the app. Copies you saved yourself (backups, exports) stay until you delete them.</li>
+<li>Your account on our server: in the app, open Settings, Backup and privacy, Delete my Qanun account; or go to <a href="account.html#delete-account">alqanun.pk/account.html#delete-account</a>, sign in and confirm. Your account, devices, plan, usage counts, purchase records, served free questions, synced progress, contact messages and the research projects you lead are deleted at once, and you leave every team you joined. You can also write to <a href="mailto:support@alqanun.pk">support@alqanun.pk</a> from your account's email, and we delete it within 30 days. Question reports can be deleted on request. Deleting your account does not cancel a Google Play subscription; cancel it in Google Play first.</li>
 </ul>
 
 <h2>Your rights</h2>

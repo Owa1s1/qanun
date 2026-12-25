@@ -16,10 +16,10 @@
   // Each topic: the question shown as a button, his answer, and where to go next.
   var TOPICS = [
     { q: 'Try some free MCQs', a: 'Free MCQs, subject by subject, for MBBS, BDS, FCPS Part 1 and PGMI. Each one shows the answer and why every other option is wrong. No sign-up needed.', go: [['Open the free MCQs', '/mcqs/']] },
-    { q: 'Which exams does Qanun cover?', a: 'MBBS (every year), BDS, FCPS Part 1 (both papers, every specialty) and PGMI. More than 9,400 questions written for Pakistani exams, with an explanation for every option.', go: [['See every subject', '/subjects.html']] },
+    { q: 'Which exams does Qanun cover?', a: 'MBBS (every year), BDS, FCPS Part 1 (both papers, every specialty) and PGMI. More than 9,500 questions written for Pakistani exams, with an explanation for every option.', go: [['See every subject', '/subjects.html']] },
     { q: 'Is there a free version?', a: 'Yes. The free version gives you 10 bank questions a day, with my ready-made answers on them, and the free medical books. The Student and Clinician plans open the whole bank and the AI.', go: [['Compare the plans', '/pricing.html']] },
     { q: 'What do the plans cost?', a: 'There is a Student plan and a Clinician plan, monthly, for 6 months or for a year. The pricing page shows the price for your country.', go: [['See prices', '/pricing.html']] },
-    { q: 'How do I get the app?', a: 'Windows: download it. Android: Google Play. iPhone, iPad and Mac: use Qanun online in Safari or Chrome, and add it to your Home Screen or Dock.', go: [['Download Qanun', '/download.html'], ['Use Qanun online', 'https://app.alqanun.pk']] },
+    { q: 'How do I get the app?', a: 'Windows: download it. The Android app is coming soon to Google Play. On a phone, tablet or Mac, use Qanun online in Safari or Chrome, and add it to your Home Screen or Dock.', go: [['Download Qanun', '/download.html'], ['Use Qanun online', 'https://app.alqanun.pk']] },
     { q: 'How do I pay?', a: 'On Android, through Google Play. Otherwise message Dr. Owais on WhatsApp or by email: you can pay by Easypaisa, JazzCash, NayaPay, SadaPay or bank transfer, and you get a licence key.', go: [['Message on WhatsApp', WA], ['Contact us', contactUrl]] },
     { q: 'I want to talk to someone', a: 'Write to us and we usually reply within a day: WhatsApp, email support@alqanun.pk, or the form at the bottom of the home page.', go: [['Go to Contact us', contactUrl], ['WhatsApp', WA]] }
   ];
@@ -51,7 +51,7 @@
     '.avig-back{align-self:flex-start;border:0;background:none;color:#0B6B65;font:inherit;font-weight:600;cursor:pointer;padding:4px 0}',
     '.avig-note{font-size:12.5px;color:#6A848B;margin:4px 0 0}',
     '@keyframes avigIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
-    '@media (max-width:640px){.avig{right:8px;bottom:8px}.avig-face{width:54px;height:118px}.avig-tip{display:none}.avig-fig{width:74px;height:162px}}',
+    '@media (max-width:640px){.avig{right:8px;bottom:8px}.avig-face{width:58px;height:58px;border-radius:50%;background:#E8F2F3 url(/img/avicenna/face.webp) center/cover no-repeat!important;box-shadow:0 0 0 2px #fff}.avig-face video{display:none}.avig-tip{display:none}.avig-fig{width:74px;height:162px}}',
     '@media (prefers-color-scheme:dark){.avig-panel{background:#0F2E3C;color:#EEF4F3}.avig-top{background:linear-gradient(180deg,#123A4A,#0F2E3C)}.avig-say{background:#0A2430;border-color:#1F4A5C}.avig-say b{color:#7FD3CB}.avig-q{background:#0A2430;border-color:#1F4A5C;color:#9FE0D8}.avig-q:hover,.avig-q:focus-visible{background:#123A4A;border-color:#3EC0B4}.avig-back{color:#7FD3CB}.avig-go a + a{background:transparent;color:#7FD3CB;box-shadow:inset 0 0 0 1.5px #3EC0B4}.avig-x{background:rgba(15,46,60,.85);color:#EEF4F3}.avig-note{color:#9DB5BB}}',
     '@media print{.avig{display:none}}'
   ].join('');
