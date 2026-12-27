@@ -43,6 +43,7 @@ td, th { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line
     <div class="seg" id="seg"></div>
     <div id="list"></div>
     <div class="box"><b>Reviewers</b><div id="people" style="margin-top:8px"></div></div>
+    <div class="box"><b>Waiting list</b> <span class="sub">People who asked for an app that is not ready yet</span><div id="wait" style="margin-top:8px"></div></div>
     <p><button class="ghost" id="refresh">Refresh</button> <button class="ghost" id="forget">Forget the key on this device</button></p>
   </div>
 </main>
@@ -93,8 +94,16 @@ async function load(key) {
   if (!r.ok) { $('msg').textContent = 'The server did not send the reports.'; return; }
   const j = await r.json(); build(j.files || []);
   if ($('remember').checked) try { localStorage.setItem('qanun_owner_key', key); } catch {}
-  $('login').hidden = true; $('out').hidden = false; draw();
+  $('login').hidden = true; $('out').hidden = false; draw(); loadWait(key);
 }
+let waitKey = '';
+async function loadWait(key) {
+  waitKey = key; let j; try { const r = await fetch('https://api.alqanun.pk/v1/waitlist', { headers: { authorization: 'Owner ' + key } }); if (!r.ok) throw 0; j = await r.json(); } catch { $('wait').innerHTML = '<span class="sub">The waiting list could not be loaded. Press Refresh.</span>'; return; }
+  const list = j.people || [], count = {}; for (const p of list) count[p.platform] = (count[p.platform] || 0) + 1;
+  const name = (k) => (j.names || {})[k] || k;
+  $('wait').innerHTML = list.length ? `<div style="margin-bottom:8px">${Object.entries(count).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="tag">${esc(name(k))}: ${n}</span>`).join('')}</div><table><tr><th>Device</th><th>Contact</th><th>Joined</th><th></th></tr>${list.map((p) => `<tr><td>${esc(name(p.platform))}</td><td style="word-break:break-word">${esc(p.contact)}</td><td>${esc(day(p.at))}</td><td><button class="ghost" data-rm="${Number(p.id)}">Remove</button></td></tr>`).join('')}</table>` : '<span class="sub">Nobody has joined yet.</span>';
+}
+$('wait').onclick = async (e) => { const id = e.target.dataset && e.target.dataset.rm; if (!id || !confirm('Remove this person from the waiting list?')) return; try { await fetch('https://api.alqanun.pk/v1/waitlist/remove', { method: 'POST', headers: { authorization: 'Owner ' + waitKey, 'content-type': 'application/json' }, body: JSON.stringify({ id: Number(id) }) }); } catch {} loadWait(waitKey); };
 $('go').onclick = () => { const k = $('key').value.trim(); if (k) load(k); };
 $('key').onkeydown = (e) => { if (e.key === 'Enter') $('go').click(); };
 $('seg').onclick = (e) => { const k = e.target.dataset && e.target.dataset.k; if (k) { filter = k; draw(); } };
