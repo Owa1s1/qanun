@@ -101,6 +101,7 @@ th { color: var(--sub); font-weight: 600; }
 
 footer { border-top: 1px solid var(--line); }
 footer .in { max-width: 1120px; margin: 0 auto; padding: 26px 16px 40px; color: var(--sub); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer .in { padding-right: 150px; } /* 28 Dec 2026: keeps the links clear of Avicenna, bottom right */
 footer a { color: var(--sub); }
 .band .ledger { border-top-color: rgba(255,255,255,.7); }
 .band .ledger div { border-bottom-color: rgba(255,255,255,.14); }
