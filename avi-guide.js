@@ -16,7 +16,7 @@
   // Each topic: the question shown as a button, his answer, and where to go next.
   var TOPICS = [
     { q: 'Try some free MCQs', a: 'Free MCQs, subject by subject, for MBBS, BDS, FCPS Part 1 and PGMI. Each one shows the answer and why every other option is wrong. No sign-up needed.', go: [['Open the free MCQs', '/mcqs/']] },
-    { q: 'Which exams does Qanun cover?', a: 'MBBS (every year), BDS, FCPS Part 1 (both papers, every specialty) and PGMI. More than 9,600 questions written for Pakistani exams, with an explanation for every option.', go: [['See every subject', '/subjects.html']] },
+    { q: 'Which exams does Qanun cover?', a: 'MBBS (every year), BDS, FCPS Part 1 (both papers, every specialty) and PGMI. More than 20,000 questions written for Pakistani exams: 9,600+ to practise and almost 11,000 kept only for the mock exams, with an explanation for every option.', go: [['See every subject', '/subjects.html']] },
     { q: 'Is there a free version?', a: 'Yes. The free version gives you 10 bank questions a day, with my ready-made answers on them, and the free medical books. The Student and Clinician plans open the whole bank and the AI.', go: [['Compare the plans', '/pricing.html']] },
     { q: 'What do the plans cost?', a: 'There is a Student plan and a Clinician plan, monthly, for 6 months or for a year. The pricing page shows the price for your country.', go: [['See prices', '/pricing.html']] },
     { q: 'How do I get the app?', a: 'Windows: download it. The Android app is coming soon to Google Play. On a phone, tablet or Mac, use Qanun online in Safari or Chrome, and add it to your Home Screen or Dock.', go: [['Download Qanun', '/download.html'], ['Use Qanun online', 'https://app.alqanun.pk']] },
