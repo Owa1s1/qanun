@@ -81,15 +81,25 @@
     if (left <= 0) { document.querySelectorAll('.qo-strip,.qo-panel').forEach(function (x) { x.remove(); }); clearInterval(timer); subs.forEach(function (f) { try { f(); } catch (e) {} }); return; }
     var v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
     var s = v.map(function (x) { return (x < 10 ? '0' : '') + x; }).join('');
+    if (clocks.length > 3) clocks = clocks.slice(-3); // the app makes a new clock each time Plans opens
     clocks.forEach(function (c) { var small = c.box.closest('.qo-strip');
       c.names.forEach(function (n, i) { n.textContent = small ? 'dhms'[i] : [['day', 'days'], ['hour', 'hours'], ['minute', 'minutes'], ['second', 'seconds']][i][v[i] === 1 ? 0 : 1]; });
       c.d.forEach(function (d, i) { if (c.was[i] !== s[i]) { set(d, s[i], c.was[i] === undefined); c.was[i] = s[i]; } }); });
   }
 
+  // The app's Plans page (public/js/plans.js) uses this same file: it asks for the panel itself, and gets no strip.
+  function panel() {
+    var pn = document.createElement('div'); pn.className = 'qo-panel'; pn.id = 'offer';
+    pn.innerHTML = '<span class="qo-tag">' + NAME + '</span><h3><em>25% off</em> every yearly plan</h3><p>Discount valid until <b>' + WHEN + ', 11:59 pm</b> Pakistan time</p>';
+    pn.insertBefore(clock(), pn.querySelector('p'));
+    if (!calm) for (var i = 0; i < 12; i++) { var k = document.createElement('span'); k.className = 'qo-spark'; k.style.cssText = 'left:' + (4 + i * 8.2) + '%;animation-delay:' + ((i * 2.7) % 7) + 's;animation-duration:' + (6 + (i * 1.7) % 4) + 's'; pn.appendChild(k); }
+    return pn;
+  }
+  var SITE = !!document.querySelector('header .brand');
   // the strip, on every page except the ones for signing in, reading terms, or already showing the big panel
   var page = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
   var hidden = false; try { hidden = sessionStorage.getItem('qo-hide') === '1'; } catch (e) {}
-  if (!hidden && ['pricing', 'account', 'connect', 'privacy', 'terms', 'reports'].indexOf(page) < 0) {
+  if (SITE && !hidden && ['pricing', 'account', 'connect', 'privacy', 'terms', 'reports'].indexOf(page) < 0) {
     var st = document.createElement('div'); st.className = 'qo-strip'; st.setAttribute('role', 'region'); st.setAttribute('aria-label', NAME);
     st.innerHTML = '<div class="in"><span><b>' + NAME + ':</b> 25% off yearly plans</span><a href="/pricing.html">See offer</a></div><button type="button" class="qo-x" aria-label="Hide this offer">&times;</button>';
     st.querySelector('.in').insertBefore(clock(), st.querySelector('a'));
@@ -97,13 +107,8 @@
     document.body.insertBefore(st, document.body.firstChild);
   }
   // the big panel above the plans
-  var plans = document.querySelector('.plans');
-  if (plans) {
-    var pn = document.createElement('div'); pn.className = 'qo-panel'; pn.id = 'offer';
-    pn.innerHTML = '<span class="qo-tag">' + NAME + '</span><h3><em>25% off</em> every yearly plan</h3><p>Discount valid until <b>' + WHEN + ', 11:59 pm</b> Pakistan time</p>';
-    pn.insertBefore(clock(), pn.querySelector('p'));
-    if (!calm) for (var i = 0; i < 12; i++) { var k = document.createElement('span'); k.className = 'qo-spark'; k.style.cssText = 'left:' + (4 + i * 8.2) + '%;animation-delay:' + ((i * 2.7) % 7) + 's;animation-duration:' + (6 + (i * 1.7) % 4) + 's'; pn.appendChild(k); }
-    plans.parentNode.insertBefore(pn, plans);
-  }
+  var plans = SITE && document.querySelector('.plans');
+  if (plans) plans.parentNode.insertBefore(panel(), plans);
+  window.qanunOffer.panel = function () { var x = panel(); tick(); return x; };
   tick(); var timer = setInterval(tick, 1000);
 })();
