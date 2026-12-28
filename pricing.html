@@ -50,7 +50,7 @@
   <a class="brand" href="./"><img src="icon.png" alt=""><b>QANUN</b></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" onclick="var h=this.closest('header'),o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav onclick="if(event.target.tagName==='A')this.closest('header').classList.remove('open')"><a href="./#features">Features</a><a href="mcqs/">Free MCQs</a><a href="subjects.html" class="hide-s">Subjects</a><a href="devices.html" class="hide-s">Devices</a><a href="pricing.html">Pricing</a><a href="https://app.alqanun.pk">Use online</a><a href="download.html" class="navcta">Download Qanun</a></nav>
-  <a class="acct" href="account.html" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><script src="acct.js?v=1" defer></script><script src="/avi-guide.js?v=2" defer></script>
+  <a class="acct" href="account.html" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><script src="acct.js?v=2" defer></script><script src="/avi-guide.js?v=2" defer></script>
 </div></header>
 
 <section><div class="wrap">
@@ -129,6 +129,7 @@
 
 <footer><div class="in"><span>© 2026 Dr. Owais Nawaz Khan</span><a href="./">Qanun</a><a href="mcqs/">Free MCQs</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:support@alqanun.pk">support@alqanun.pk</a></div></footer>
 
+<script src="offer.js?v=1"></script>
 <script>
 (function () {
   // Must match server/plans.js PRICES and LOW_COUNTRIES.
@@ -138,36 +139,42 @@
     INTL: { cur: '$', student: { month: 8, half: 39, year: 69 }, clinician: { month: 15, half: 75, year: 129 } }
   };
   var LOW = 'IN BD NP LK AF MM ID PH VN KH LA UZ TJ KG BT YE SY IQ IR PS JO LB DZ AO BJ BW BF BI CV CM CF TD KM CD CG CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR MG MW ML MR MU MA MZ NA NE NG RW ST SN SL SO SS SD TZ TG TN UG ZM ZW YT BO HT HN NI GT'.split(' ');
-  var region = 'PK', period = 'year', country = '';
+  var region = 'PK', period = 'year', country = '', O = window.qanunOffer;
   var LABEL = { month: 'a month', half: 'for 6 months', year: 'a year' };
   function fmt(r, n) { return PRICES[r].cur + n.toLocaleString('en-US'); }
+  function OFFNOTE() { return O && O.live() ? ' The offer is for new yearly plans; in the Android app you pay the price Google Play shows.' : ''; }
   function draw() {
     var P = PRICES[region];
     ['student', 'clinician'].forEach(function (k) {
       var p = P[k], el = document.querySelector('.price[data-plan="' + k + '"]'), was = document.querySelector('[data-was="' + k + '"]');
+      var off = period === 'year' && O ? O.year(region, k) : 0; // New Year launch offer (offer.js)
+      el.classList.remove('qo-go', 'qo-done');
+      if (off) { O.price(el, fmt(region, p.year), p.year, off, function (n) { return fmt(region, n); }, 'a year');
+        was.innerHTML = '<span class="qo-till">' + (region === 'PK' ? 'Only ' + fmt(region, Math.round(off / 12)) + ' a month. ' : '') + 'Until ' + O.when.replace(/ \d{4}$/, '') + '</span>'; return; }
       el.innerHTML = fmt(region, p[period]) + ' <small>' + LABEL[period] + '</small>';
       if (period === 'month') was.textContent = 'cancel any time';
       else { var full = p.month * (period === 'year' ? 12 : 6), save = Math.round((1 - p[period] / full) * 100);
         was.textContent = 'Save ' + save + '% (' + fmt(region, full) + ' paid monthly)'; }
     });
-    var s = Math.round((1 - P.student.year / (P.student.month * 12)) * 100);
+    var s = Math.round((1 - (O && O.year(region, 'student') || P.student.year) / (P.student.month * 12)) * 100);
     document.getElementById('saveTag').textContent = 'save ' + s + '%';
     document.querySelectorAll('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === period); });
     document.getElementById('region').textContent = region === 'PK' ? 'Showing prices for Pakistan.' : 'Showing prices for your country' + (country ? ' (' + country + ')' : '') + ', in US dollars.';
     document.getElementById('payNote').textContent = region === 'PK'
-      ? 'Pay by Easypaisa, JazzCash, NayaPay, SadaPay or bank transfer: tap a plan to message us on WhatsApp. In the Android app, plans are sold through Google Play. Renewing a yearly plan costs 30% less.'
-      : 'Tap a plan to message us on WhatsApp and we will arrange payment. In the Android app, plans are sold through Google Play in your currency. Renewing a yearly plan costs 30% less.';
+      ? 'Pay by Easypaisa, JazzCash, NayaPay, SadaPay or bank transfer: tap a plan to message us on WhatsApp. In the Android app, plans are sold through Google Play. Renewing a yearly plan costs 30% less.' + OFFNOTE()
+      : 'Tap a plan to message us on WhatsApp and we will arrange payment. In the Android app, plans are sold through Google Play in your currency. Renewing a yearly plan costs 30% less.' + OFFNOTE();
   }
   document.querySelectorAll('.switch button').forEach(function (b) { b.addEventListener('click', function () { period = b.dataset.p; draw(); }); });
   document.querySelectorAll('.buy').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var P = PRICES[region][a.dataset.plan.toLowerCase()];
-      var msg = 'Assalam Waalaikum, I would like to buy a Qanun Subscription: ' + a.dataset.plan + ' plan, ' + ({ month: 'monthly', half: '6 months', year: 'yearly' })[period] + ' (' + fmt(region, P[period]) + ').';
+      var off = period === 'year' && O ? O.year(region, a.dataset.plan.toLowerCase()) : 0;
+      var msg = 'Assalam Waalaikum, I would like to buy a Qanun Subscription: ' + a.dataset.plan + ' plan, ' + ({ month: 'monthly', half: '6 months', year: 'yearly' })[period] + ' (' + (off ? 'New Year launch offer, ' + fmt(region, off) : fmt(region, P[period])) + ').';
       location.href = 'https://wa.me/923341910206?text=' + encodeURIComponent(msg);
     });
   });
-  draw();
+  draw(); if (O) O.onEnd(draw);
   // The site is served through Cloudflare, which tells the visitor's country here (no personal details).
   fetch('/cdn-cgi/trace').then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/^loc=([A-Z]{2})/m); if (!m) return;

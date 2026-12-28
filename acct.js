@@ -12,3 +12,5 @@
   window.qanunAcctIcon = paint;
   var a = document.querySelector('header .acct'); if (a) paint(a);
 })();
+// New Year launch offer (28 Dec 2026): the strip on every page. Harmless after the offer ends; remove this line and offer.js then.
+if (!window.qanunOffer && Date.now() < Date.parse('2027-01-01T23:59:59+05:00')) { var qoS = document.createElement('script'); qoS.src = '/offer.js?v=1'; document.head.appendChild(qoS); }
