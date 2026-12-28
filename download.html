@@ -66,7 +66,7 @@
 
 <section><div class="wrap">
   <div class="plats" id="plats"></div>
-  <p class="note" style="margin-top:28px">Until the Android app is ready, you can try free questions on the <a href="mcqs/">Free MCQs pages</a> or in the <a href="https://app.alqanun.pk">web app</a>. To buy a plan or ask a question, write to us on <a href="https://wa.me/923341910206?text=Assalam%20Waalaikum%2C%20I%20have%20a%20question%20about%20Qanun">WhatsApp</a> or by <a href="mailto:support@alqanun.pk?subject=Qanun%20download">email</a>.</p>
+  <p class="note" style="margin-top:28px">You can also try free questions on the <a href="mcqs/">Free MCQs pages</a>. To buy a plan or ask a question, write to us on <a href="https://wa.me/923341910206?text=Assalam%20Waalaikum%2C%20I%20have%20a%20question%20about%20Qanun">WhatsApp</a> or by <a href="mailto:support@alqanun.pk?subject=Qanun%20download">email</a>.</p>
 </div></section>
 
 <footer><div class="in"><span>© 2026 Dr. Owais Nawaz Khan</span><a href="privacy.html">Privacy policy</a><a href="mailto:support@alqanun.pk">support@alqanun.pk</a></div></footer>
@@ -84,7 +84,7 @@ const PLATFORMS = [
   { id: 'mac', name: 'Mac', for: 'MacBook, iMac and Mac mini: Apple chips (M1 to M4) and older Intel Macs', url: null, label: 'Download for Mac', web: 'Open in browser', webFor: 'Use Qanun in Safari or Chrome on any Mac, Apple chip or Intel', wait: true,
     help: '<details><summary>Which Mac do I have?</summary><p>One download works on every Mac, Apple chip or Intel. To check yours anyway: Apple menu, About This Mac, then look at Chip or Processor.</p></details>',
     icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C5.9 6.8 4.3 7.8 3.4 9.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-3-4.3zM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>' },
-  { id: 'android', name: 'Android', for: 'Android phones and tablets, from Google Play', url: null, label: 'Get it on Google Play',
+  { id: 'android', name: 'Android', for: 'Google is reviewing the Android app now. Until it is on the Play Store, use Qanun in Chrome: same questions, same account', url: null, label: 'Get it on Google Play', tag: 'Almost here', now: 'Use it online now',
     help: '', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.5 6.2a.5.5 0 0 0-.9-.5l-1.9 3.3A11 11 0 0 0 12 8a11 11 0 0 0-4.7 1L5.4 5.7a.5.5 0 0 0-.9.5l1.9 3.3A9.8 9.8 0 0 0 1.5 17h21a9.8 9.8 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>' },
   { id: 'ios', name: 'iPhone and iPad', for: 'Qanun opens in Safari and is added to your Home Screen, where it works like an app', url: WEB_APP, label: 'Open in Safari', wait: true,
     help: '<details><summary>Adding it to your Home Screen</summary><ol><li>Open the link in Safari.</li><li>Tap the Share button (the square with an arrow).</li><li>Choose Add to Home Screen, then Add.</li><li>Open Qanun from its new icon.</li></ol></details>',
@@ -99,10 +99,10 @@ document.getElementById('plats').innerHTML = list.map((p) => `
   <div class="plat${p.id === mine ? ' mine' : ''}">
     <span class="ico">${p.icon}</span><span class="mine-tag">Your device</span>
     <h3>${p.name}</h3><p class="for">${p.for}</p>
-    ${p.url ? '' : '<span class="tag">Coming soon</span>'}
+    ${p.url ? '' : `<span class="tag">${p.tag || 'Coming soon'}</span>`}
     ${p.help}
     ${p.id === 'mac' && WEB_APP && !p.webOnly ? `<p class="for" style="margin-top:10px">Or use Qanun in Safari or Chrome on your Mac now: <a href="${WEB_APP}">open the web version</a>.</p>` : ''}
-    <div class="go">${p.url ? `<a class="btn dark" href="${p.url}"${p.id === 'windows' || (p.id === 'mac' && !p.webOnly) ? ' download' : ''}>${p.label}</a>` : `<button type="button" class="btn ghost" data-w="${p.id}">Tell me when it is ready</button>`}${p.later && p.url ? `<br><span class="later">${p.later}</span>` : ''}${p.wait && p.url === WEB_APP ? `<p class="wait">There is no ${p.id === 'mac' ? 'Mac' : 'iPhone or iPad'} app yet. Please use the website version for now, or <button type="button" class="wjoin" data-w="${p.id}">join the waiting list</button>.</p>` : ''}<div class="wbox" id="w-${p.id}" hidden></div></div>
+    <div class="go">${p.url ? `<a class="btn dark" href="${p.url}"${p.id === 'windows' || (p.id === 'mac' && !p.webOnly) ? ' download' : ''}>${p.label}</a>` : `${p.now ? `<a class="btn dark" href="${WEB_APP}">${p.now}</a><p class="wait"><button type="button" class="wjoin" data-w="${p.id}">Tell me when it is on Google Play</button></p>` : `<button type="button" class="btn ghost" data-w="${p.id}">Tell me when it is ready</button>`}`}${p.later && p.url ? `<br><span class="later">${p.later}</span>` : ''}${p.wait && p.url === WEB_APP ? `<p class="wait">There is no ${p.id === 'mac' ? 'Mac' : 'iPhone or iPad'} app yet. Please use the website version for now, or <button type="button" class="wjoin" data-w="${p.id}">join the waiting list</button>.</p>` : ''}<div class="wbox" id="w-${p.id}" hidden></div></div>
   </div>`).join('');
 addEventListener('resize', () => document.querySelectorAll('.plat').forEach((c) => { c.style.minHeight = c.style.alignSelf = ''; }));
 // Waiting list (27 Dec 2026): opens inside the card and is kept on the Qanun server; nobody leaves the page.
