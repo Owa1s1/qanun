@@ -36,9 +36,18 @@ function start(msg) {
 }
 async function link(user) {
   show(el('h1', {}, 'Connecting…'), el('p', { class: 'sub' }, 'Signed in as ' + user.email + '.'));
-  let r, j = {};
-  try { r = await fetch('https://api.alqanun.pk/v1/link/complete', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await user.getIdToken() }, body: JSON.stringify({ code }) }); j = await r.json().catch(() => ({})); }
-  catch { return show(el('h1', {}, 'Could not reach Qanun'), el('p', { class: 'err' }, 'Check the internet connection and reload this page.')); }
+  // 31 Dec 2026: a phone often drops its connection for a moment when the Google window closes, so this tries five times by
+  // itself (about 25 seconds) before saying anything, then offers a button. Sending twice is safe: the server links once.
+  let r = null, j = {};
+  for (const wait of [0, 1500, 3000, 6000, 10000]) {
+    if (wait) await new Promise((ok) => setTimeout(ok, wait));
+    try {
+      const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000);
+      try { r = await fetch('https://api.alqanun.pk/v1/link/complete', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await user.getIdToken() }, body: JSON.stringify({ code }), signal: c.signal }); j = await r.json().catch(() => ({})); } finally { clearTimeout(t); }
+      if (r.status < 500) break;
+    } catch { r = null; }
+  }
+  if (!r) return show(el('h1', {}, 'Could not reach Qanun'), el('p', { class: 'err' }, 'You are signed in, but the connection dropped. Check the internet, then try again. If it keeps happening, switch between Wi-Fi and mobile data.'), el('button', { class: 'btn', type: 'button', onclick: () => link(user) }, 'Try again'));
   if (!r.ok) return show(el('h1', {}, 'Not connected'), el('p', { class: 'err' }, j.error || 'Something went wrong. Start again from the Qanun app.'), el('button', { class: 'btn', type: 'button', onclick: () => signOut(auth).then(() => start()) }, 'Use another Google account'));
   sessionStorage.removeItem('qanun_link');
   show(el('h1', {}, 'Connected'), el('p', { class: 'ok' }, (j.name || 'Your Qanun app') + ' is now connected to ' + user.email + '.'), el('p', {}, 'You can close this page and go back to Qanun. Your progress will start syncing in a moment.'));
